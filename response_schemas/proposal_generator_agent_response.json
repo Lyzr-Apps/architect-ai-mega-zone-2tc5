@@ -1,0 +1,164 @@
+{
+  "agent_name": "Proposal Generator Agent",
+  "agent_id": "69a4dd991a2be4c2656037de",
+  "description": "Transforms approved design documents into polished client-ready proposals with executive summaries, scope definitions, timelines, cost considerations, and professional formatting",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "client_proposal": {
+        "executive_summary": {
+          "project_overview": "string",
+          "value_proposition": "string",
+          "key_highlights": [
+            "string"
+          ]
+        },
+        "scope_definition": {
+          "included": [
+            "string"
+          ],
+          "excluded": [
+            "string"
+          ],
+          "deliverables": [
+            "string"
+          ]
+        },
+        "architecture_overview": {
+          "summary": "string",
+          "key_components": [
+            {
+              "name": "string",
+              "description": "string"
+            }
+          ],
+          "technology_stack_summary": "string"
+        },
+        "implementation_timeline": {
+          "total_duration": "string",
+          "phases": [
+            {
+              "phase_name": "string",
+              "duration": "string",
+              "milestones": [
+                "string"
+              ],
+              "deliverables": [
+                "string"
+              ]
+            }
+          ]
+        },
+        "cost_framework": {
+          "cost_categories": [
+            {
+              "category": "string",
+              "description": "string",
+              "considerations": "string"
+            }
+          ],
+          "pricing_notes": "string"
+        },
+        "risk_assessment": [
+          {
+            "risk": "string",
+            "likelihood": "string",
+            "impact": "string",
+            "mitigation_strategy": "string"
+          }
+        ],
+        "next_steps": [
+          {
+            "action": "string",
+            "owner": "string",
+            "timeline": "string"
+          }
+        ]
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "client_proposal": {
+        "executive_summary": {
+          "project_overview": "sample string",
+          "value_proposition": "sample string",
+          "key_highlights": [
+            "sample string"
+          ]
+        },
+        "scope_definition": {
+          "included": [
+            "sample string"
+          ],
+          "excluded": [
+            "sample string"
+          ],
+          "deliverables": [
+            "sample string"
+          ]
+        },
+        "architecture_overview": {
+          "summary": "sample string",
+          "key_components": [
+            {
+              "name": "sample string",
+              "description": "sample string"
+            }
+          ],
+          "technology_stack_summary": "sample string"
+        },
+        "implementation_timeline": {
+          "total_duration": "sample string",
+          "phases": [
+            {
+              "phase_name": "sample string",
+              "duration": "sample string",
+              "milestones": [
+                "sample string"
+              ],
+              "deliverables": [
+                "sample string"
+              ]
+            }
+          ]
+        },
+        "cost_framework": {
+          "cost_categories": [
+            {
+              "category": "sample string",
+              "description": "sample string",
+              "considerations": "sample string"
+            }
+          ],
+          "pricing_notes": "sample string"
+        },
+        "risk_assessment": [
+          {
+            "risk": "sample string",
+            "likelihood": "sample string",
+            "impact": "sample string",
+            "mitigation_strategy": "sample string"
+          }
+        ],
+        "next_steps": [
+          {
+            "action": "sample string",
+            "owner": "sample string",
+            "timeline": "sample string"
+          }
+        ]
+      }
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

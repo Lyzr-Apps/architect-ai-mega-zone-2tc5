@@ -1,0 +1,206 @@
+{
+  "agent_name": "Documentation Orchestrator",
+  "agent_id": "69a4dd9974945f59deb42678",
+  "description": "Coordinates the requirements structuring, integration research, and architecture document generation sub-agents; routes technical inputs to appropriate specialists and aggregates their outputs into a unified versioned design document",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "design_document": {
+        "requirements_specification": {
+          "functional_requirements": [
+            {
+              "id": "string",
+              "title": "string",
+              "description": "string",
+              "priority": "string"
+            }
+          ],
+          "non_functional_requirements": [
+            {
+              "id": "string",
+              "title": "string",
+              "description": "string",
+              "priority": "string",
+              "category": "string"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "string",
+              "description": "string",
+              "type": "string"
+            }
+          ],
+          "assumptions": [
+            {
+              "id": "string",
+              "description": "string"
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "string",
+              "description": "string",
+              "status": "string"
+            }
+          ]
+        },
+        "integration_analysis": {
+          "technology_recommendations": [
+            {
+              "category": "string",
+              "recommended_technology": "string",
+              "rationale": "string"
+            }
+          ],
+          "vendor_comparisons": [
+            {
+              "category": "string",
+              "winner": "string",
+              "rationale": "string"
+            }
+          ],
+          "api_evaluations": [
+            {
+              "api_name": "string",
+              "provider": "string",
+              "recommendation": "string"
+            }
+          ]
+        },
+        "architecture_design": {
+          "executive_summary": "string",
+          "system_overview": "string",
+          "component_specifications": [
+            {
+              "component_name": "string",
+              "purpose": "string",
+              "technology_stack": "string"
+            }
+          ],
+          "data_flow_narratives": [
+            {
+              "flow_name": "string",
+              "description": "string"
+            }
+          ],
+          "security_considerations": "string",
+          "scalability_analysis": "string",
+          "deployment_architecture": "string"
+        },
+        "version_info": {
+          "version_number": "string",
+          "timestamp": "string",
+          "change_summary": "string",
+          "author": "string"
+        },
+        "document_summary": "string"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "design_document": {
+        "requirements_specification": {
+          "functional_requirements": [
+            {
+              "id": "sample string",
+              "title": "sample string",
+              "description": "sample string",
+              "priority": "sample string"
+            }
+          ],
+          "non_functional_requirements": [
+            {
+              "id": "sample string",
+              "title": "sample string",
+              "description": "sample string",
+              "priority": "sample string",
+              "category": "sample string"
+            }
+          ],
+          "constraints": [
+            {
+              "id": "sample string",
+              "description": "sample string",
+              "type": "sample string"
+            }
+          ],
+          "assumptions": [
+            {
+              "id": "sample string",
+              "description": "sample string"
+            }
+          ],
+          "dependencies": [
+            {
+              "id": "sample string",
+              "description": "sample string",
+              "status": "sample string"
+            }
+          ]
+        },
+        "integration_analysis": {
+          "technology_recommendations": [
+            {
+              "category": "sample string",
+              "recommended_technology": "sample string",
+              "rationale": "sample string"
+            }
+          ],
+          "vendor_comparisons": [
+            {
+              "category": "sample string",
+              "winner": "sample string",
+              "rationale": "sample string"
+            }
+          ],
+          "api_evaluations": [
+            {
+              "api_name": "sample string",
+              "provider": "sample string",
+              "recommendation": "sample string"
+            }
+          ]
+        },
+        "architecture_design": {
+          "executive_summary": "sample string",
+          "system_overview": "sample string",
+          "component_specifications": [
+            {
+              "component_name": "sample string",
+              "purpose": "sample string",
+              "technology_stack": "sample string"
+            }
+          ],
+          "data_flow_narratives": [
+            {
+              "flow_name": "sample string",
+              "description": "sample string"
+            }
+          ],
+          "security_considerations": "sample string",
+          "scalability_analysis": "sample string",
+          "deployment_architecture": "sample string"
+        },
+        "version_info": {
+          "version_number": "sample string",
+          "timestamp": "sample string",
+          "change_summary": "sample string",
+          "author": "sample string"
+        },
+        "document_summary": "sample string"
+      }
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

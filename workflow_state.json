@@ -1,0 +1,60 @@
+{
+  "app_name": "ArchDocs AI",
+  "description": "Solutions Architect Documentation Suite",
+  "pattern": "manager-subagent + independent",
+  "created_at": "2026-03-02",
+  "agents": {
+    "requirements_structuring_agent": {
+      "agent_id": "69a4dd5bc7ef7478ccec2929",
+      "name": "Requirements Structuring Agent",
+      "type": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "file_output": false
+    },
+    "integration_research_agent": {
+      "agent_id": "69a4dd5b236539586dca1eaf",
+      "name": "Integration Research Agent",
+      "type": "sub-agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "file_output": false
+    },
+    "architecture_document_agent": {
+      "agent_id": "69a4dd7083d9f94e959ef291",
+      "name": "Architecture Document Agent",
+      "type": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "file_output": false
+    },
+    "documentation_orchestrator": {
+      "agent_id": "69a4dd9974945f59deb42678",
+      "name": "Documentation Orchestrator",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "file_output": true,
+      "managed_agents": [
+        "69a4dd5bc7ef7478ccec2929",
+        "69a4dd5b236539586dca1eaf",
+        "69a4dd7083d9f94e959ef291"
+      ]
+    },
+    "proposal_generator_agent": {
+      "agent_id": "69a4dd991a2be4c2656037de",
+      "name": "Proposal Generator Agent",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "file_output": true
+    }
+  },
+  "agent_ids": [
+    "69a4dd5bc7ef7478ccec2929",
+    "69a4dd5b236539586dca1eaf",
+    "69a4dd7083d9f94e959ef291",
+    "69a4dd9974945f59deb42678",
+    "69a4dd991a2be4c2656037de"
+  ]
+}

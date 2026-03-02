@@ -1,0 +1,171 @@
+{
+  "workflow": {
+    "name": "ArchDocs AI - Solutions Architect Documentation Suite",
+    "description": "A hybrid manager-subagent and independent agent workflow for generating architecture design documents and client-ready proposals",
+    "pattern": "manager-subagent + independent",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Technical Requirements Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Documentation Orchestrator (Manager)",
+        "nodeCategory": "agent",
+        "agent_id": "69a4dd9974945f59deb42678",
+        "agent_name": "Documentation Orchestrator",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "file_output": true,
+        "is_manager": true,
+        "managed_agents": [
+          "69a4dd5bc7ef7478ccec2929",
+          "69a4dd5b236539586dca1eaf",
+          "69a4dd7083d9f94e959ef291"
+        ]
+      },
+      {
+        "id": "requirements_agent",
+        "type": "Agent",
+        "label": "Requirements Structuring Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a4dd5bc7ef7478ccec2929",
+        "agent_name": "Requirements Structuring Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_sub_agent": true,
+        "parent_agent_id": "69a4dd9974945f59deb42678"
+      },
+      {
+        "id": "integration_agent",
+        "type": "Agent",
+        "label": "Integration Research Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a4dd5b236539586dca1eaf",
+        "agent_name": "Integration Research Agent",
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true,
+        "parent_agent_id": "69a4dd9974945f59deb42678"
+      },
+      {
+        "id": "architecture_agent",
+        "type": "Agent",
+        "label": "Architecture Document Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a4dd7083d9f94e959ef291",
+        "agent_name": "Architecture Document Agent",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-4-5",
+        "temperature": 0.4,
+        "top_p": 1,
+        "is_sub_agent": true,
+        "parent_agent_id": "69a4dd9974945f59deb42678"
+      },
+      {
+        "id": "proposal_agent",
+        "type": "Agent",
+        "label": "Proposal Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a4dd991a2be4c2656037de",
+        "agent_name": "Proposal Generator Agent",
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.5,
+        "top_p": 0.95,
+        "file_output": true,
+        "is_independent": true
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Document Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "requirements_agent" },
+      { "source": "manager_agent", "target": "integration_agent" },
+      { "source": "manager_agent", "target": "architecture_agent" },
+      { "source": "manager_agent", "target": "proposal_agent" },
+      { "source": "proposal_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "69a4dd5bc7ef7478ccec2929",
+      "name": "Requirements Structuring Agent",
+      "type": "sub-agent",
+      "role": "Requirements Engineering Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false,
+      "response_schema_file": "response_schemas/requirements_structuring_agent_response.json"
+    },
+    {
+      "agent_id": "69a4dd5b236539586dca1eaf",
+      "name": "Integration Research Agent",
+      "type": "sub-agent",
+      "role": "Technology Research Specialist",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "response_schema_file": "response_schemas/integration_research_agent_response.json"
+    },
+    {
+      "agent_id": "69a4dd7083d9f94e959ef291",
+      "name": "Architecture Document Agent",
+      "type": "sub-agent",
+      "role": "Senior Solutions Architect",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "temperature": 0.4,
+      "top_p": 1,
+      "file_output": false,
+      "response_schema_file": "response_schemas/architecture_document_agent_response.json"
+    },
+    {
+      "agent_id": "69a4dd9974945f59deb42678",
+      "name": "Documentation Orchestrator",
+      "type": "manager",
+      "role": "Documentation Pipeline Manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": true,
+      "managed_agents": [
+        "69a4dd5bc7ef7478ccec2929",
+        "69a4dd5b236539586dca1eaf",
+        "69a4dd7083d9f94e959ef291"
+      ],
+      "response_schema_file": "response_schemas/documentation_orchestrator_response.json"
+    },
+    {
+      "agent_id": "69a4dd991a2be4c2656037de",
+      "name": "Proposal Generator Agent",
+      "type": "independent",
+      "role": "Proposal Writing Specialist",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "file_output": true,
+      "response_schema_file": "response_schemas/proposal_generator_agent_response.json"
+    }
+  ]
+}
